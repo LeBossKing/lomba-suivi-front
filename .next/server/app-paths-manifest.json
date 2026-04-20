@@ -1,6 +1,5 @@
 {
   "/auth/signup/page": "app/auth/signup/page.js",
-  "/page": "app/page.js",
   "/patient/consent/page": "app/patient/consent/page.js",
   "/patient/dashboard/page": "app/patient/dashboard/page.js"
 }

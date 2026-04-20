@@ -10,20 +10,29 @@ export interface AuthUser {
 export interface SignupPayload {
   username: string;
   password: string;
+  // access: string;
+  // refresh: string;
 }
 
 export interface LoginPayload {
   username: string;
   password: string;
+  // access: string;
+  // refresh: string;
 }
 
 export interface LoginResponse {
+  ppid: string;
   role: Role;
+  access: string;
+  refresh: string;
 }
 
 export interface SignupResponse {
   ppid: string;
   role: Role;
+  access: string;
+  refresh: string;
 }
 
 // ─── Consent ──────────────────────────────────────────────────────────────────

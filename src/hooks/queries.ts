@@ -66,10 +66,12 @@ export function useSignup() {
   return useMutation({
     mutationFn: (payload: SignupPayload) => authApi.signup(payload),
     onSuccess: (data) => {
-      setUser({ role: data.role, ppid: data.ppid });
-      // New patients must accept consent before anything else
-      router.push("/patient/consent");
-    },
+    localStorage.setItem("access", data.access);
+    localStorage.setItem("refresh", data.refresh);
+
+    setUser({ role: data.role, ppid: data.ppid });
+    router.push("/patient/consent");
+},
   });
 }
 
@@ -92,8 +94,11 @@ export function useLogin() {
         }
       }
 
-      setUser({ role: data.role, ppid });
+      localStorage.setItem("access", data.access);
+      localStorage.setItem("refresh", data.refresh);
 
+      setUser({ role: data.role, ppid: data.ppid });
+      router.push("/patient/consent");
       // Honour ?next= redirect set by middleware
       const next = searchParams.get("next");
 

@@ -30,7 +30,7 @@ function getCookie(name: string): string | null {
 // ---------------------------------------------------------------------------
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api",
+  baseURL: "http://localhost:8000/api",
   withCredentials: true, // send session + csrf cookies
   headers: {
     "Content-Type": "application/json",
@@ -44,16 +44,15 @@ export const api = axios.create({
 
 const CSRF_SAFE_METHODS = new Set(["get", "head", "options", "trace"]);
 
-api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  const method = (config.method ?? "get").toLowerCase();
-  if (!CSRF_SAFE_METHODS.has(method)) {
-    const token = getCookie("csrftoken");
+  api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+    const token = localStorage.getItem("access");
+
     if (token) {
-      config.headers["X-CSRFToken"] = token;
+      config.headers.Authorization = `Bearer ${token}`;
     }
-  }
-  return config;
-});
+
+    return config;
+  });
 
 // ---------------------------------------------------------------------------
 // Response interceptor — normalise errors
@@ -125,7 +124,8 @@ export const authApi = {
 
 export const consentApi = {
   getCurrent: () =>
-    api.get<ConsentDocument>("/consent/current").then((r) => r.data),
+    // Notice the trailing slash here!
+    api.get<ConsentDocument>("/consent/current").then((r) => r.data), 
 
   accept: (payload: ConsentAcceptPayload) =>
     api.post<{ version: string }>("/consent/accept", payload).then((r) => r.data),

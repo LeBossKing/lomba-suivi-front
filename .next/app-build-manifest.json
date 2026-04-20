@@ -21,11 +21,6 @@
       "static/chunks/main-app.js",
       "static/chunks/app/patient/consent/page.js"
     ],
-    "/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/page.js"
-    ],
     "/patient/dashboard/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
